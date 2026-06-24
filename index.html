@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Adys — Amazon Prep-Center Warehouse Management Software</title>
+  <meta name="description" content="Adys is a multi-tenant warehouse management platform that helps Amazon FBM/FBA prep centers receive, store, pick, pack and ship customer orders, with a secure Amazon SP-API integration for order, listing and shipping data." />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root{
+      --bg:#0b1020;
+      --bg-soft:#111935;
+      --card:#151f3d;
+      --line:#26325c;
+      --text:#e8ecf6;
+      --muted:#a7b0c8;
+      --accent:#5b8cff;
+      --accent-2:#22c79b;
+      --max:1040px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      color:var(--text);
+      background:linear-gradient(180deg,#0b1020 0%,#0c1226 100%);
+      line-height:1.65;
+      -webkit-font-smoothing:antialiased;
+    }
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+    header.nav{
+      position:sticky;top:0;z-index:10;
+      backdrop-filter:saturate(140%) blur(8px);
+      background:rgba(11,16,32,.72);
+      border-bottom:1px solid var(--line);
+    }
+    .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+    .logo{
+      width:30px;height:30px;border-radius:8px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:inline-flex;align-items:center;justify-content:center;
+      color:#06112a;font-weight:800;font-size:15px;
+    }
+    .nav nav a{color:var(--muted);margin-left:20px;font-size:14px}
+    .nav nav a:hover{color:var(--text);text-decoration:none}
+
+    .hero{padding:84px 0 56px;border-bottom:1px solid var(--line)}
+    .eyebrow{
+      display:inline-block;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;
+      color:var(--accent-2);border:1px solid var(--line);padding:5px 11px;border-radius:999px;
+      background:rgba(34,199,155,.06);
+    }
+    h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:18px 0 14px;letter-spacing:-.5px}
+    .lead{font-size:clamp(16px,2.2vw,20px);color:var(--muted);max-width:760px}
+    .cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      display:inline-block;padding:11px 18px;border-radius:10px;font-weight:600;font-size:15px;
+      border:1px solid var(--line);color:var(--text);background:var(--card);
+    }
+    .btn.primary{background:linear-gradient(135deg,var(--accent),#3f6fe0);border-color:transparent;color:#fff}
+    .btn:hover{text-decoration:none;transform:translateY(-1px)}
+
+    section{padding:56px 0;border-bottom:1px solid var(--line)}
+    h2{font-size:clamp(22px,3.2vw,30px);margin:0 0 10px;letter-spacing:-.3px}
+    .section-sub{color:var(--muted);max-width:760px;margin:0 0 26px}
+
+    .grid{display:grid;gap:16px}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    @media(max-width:820px){.grid.cols-3,.grid.cols-2{grid-template-columns:1fr}}
+    .card{
+      background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px;
+    }
+    .card h3{margin:0 0 8px;font-size:17px}
+    .card p{margin:0;color:var(--muted);font-size:14.5px}
+    .ico{font-size:20px;margin-bottom:8px;display:block}
+
+    table.roles{width:100%;border-collapse:collapse;margin-top:8px;font-size:14.5px}
+    table.roles th,table.roles td{
+      text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top;
+    }
+    table.roles th{color:var(--muted);font-weight:600;font-size:12.5px;letter-spacing:.4px;text-transform:uppercase}
+    table.roles td:first-child{font-weight:600;white-space:nowrap}
+    .tag{display:inline-block;font-size:12px;color:var(--accent-2);border:1px solid var(--line);border-radius:6px;padding:2px 8px;margin-top:6px}
+
+    ul.checks{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+    ul.checks li{padding-left:28px;position:relative;color:var(--muted);font-size:15px}
+    ul.checks li::before{content:"✓";position:absolute;left:0;top:0;color:var(--accent-2);font-weight:800}
+
+    .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+    @media(max-width:820px){.about-grid{grid-template-columns:1fr}}
+    dl.kv{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14.5px}
+    dl.kv dt{color:var(--muted)}
+    dl.kv dd{margin:0}
+
+    footer{padding:34px 0 56px;color:var(--muted);font-size:13.5px}
+    footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .note{font-size:12.5px;color:#7d87a3;margin-top:8px}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <div class="brand"><span class="logo">A</span> Adys</div>
+      <nav>
+        <a href="#product">Product</a>
+        <a href="#amazon">Amazon Integration</a>
+        <a href="#security">Data &amp; Security</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <div class="hero">
+      <div class="wrap">
+        <span class="eyebrow">Warehouse Management for Amazon Prep Centers</span>
+        <h1>Adys — order fulfillment software for Amazon FBM &amp; FBA prep centers</h1>
+        <p class="lead">
+          Adys is a multi-tenant warehouse management platform that helps third-party prep centers and
+          their sellers receive inventory, manage stock, and pick, pack and ship customer orders.
+          It connects to the Amazon Selling Partner API (SP-API) to pull orders, retrieve product and
+          shipping details, and confirm shipments back to Amazon — so fulfillment stays accurate and on time.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="#amazon">How we use Amazon data</a>
+          <a class="btn" href="#contact">Contact us</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT -->
+    <section id="product">
+      <div class="wrap">
+        <h2>What Adys does</h2>
+        <p class="section-sub">
+          End-to-end fulfillment operations for prep centers that handle Amazon orders on behalf of multiple sellers.
+        </p>
+        <div class="grid cols-3">
+          <div class="card"><span class="ico">📦</span><h3>Inbound &amp; receiving</h3><p>Create inbound shipments, receive against them, and build event-sourced inventory you can audit — stock is never edited directly.</p></div>
+          <div class="card"><span class="ico">🏷️</span><h3>Products &amp; listings</h3><p>Manage products, variants and SKUs, and map them to Amazon listings so orders resolve to the right physical items.</p></div>
+          <div class="card"><span class="ico">🗂️</span><h3>Inventory control</h3><p>Real-time on-hand, reserved and available quantities across warehouses and storage locations.</p></div>
+          <div class="card"><span class="ico">🛒</span><h3>Order management</h3><p>Import Amazon orders automatically, or create manual customer shipments, with line items, customs data and recipient details.</p></div>
+          <div class="card"><span class="ico">🚚</span><h3>Pick, pack &amp; ship</h3><p>A guided fulfillment workflow — mark ready, pick, pack, ship — that produces shipments and tracking.</p></div>
+          <div class="card"><span class="ico">🏬</span><h3>Multi-tenant SaaS</h3><p>Strict tenant isolation so each prep center and seller only ever sees its own data, with role-based access for staff.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AMAZON -->
+    <section id="amazon">
+      <div class="wrap">
+        <h2>Amazon Selling Partner API integration</h2>
+        <p class="section-sub">
+          Adys is an internal/operational tool that prep centers connect to their own (and their sellers') Amazon
+          Seller Central accounts via authorized OAuth. We request only the data needed to fulfill orders accurately,
+          following the principle of least privilege. The roles and data we use:
+        </p>
+        <table class="roles">
+          <thead>
+            <tr><th>SP-API role</th><th>What we access</th><th>Why we need it</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Inventory and Order&nbsp;Tracking</td>
+              <td>Order headers and order items (Orders API).</td>
+              <td>To import orders that need fulfillment and resolve them to the correct SKUs and quantities.</td>
+            </tr>
+            <tr>
+              <td>Product Listing</td>
+              <td>Catalog item attributes such as package dimensions and weight (Catalog Items API).</td>
+              <td>To auto-fill package size/weight so shipments are packed and rated correctly.</td>
+            </tr>
+            <tr>
+              <td>Direct-to-Consumer Shipping <span class="tag">Restricted (PII)</span></td>
+              <td>Buyer name and shipping address (via Restricted Data Token), and shipment confirmation with tracking (confirmShipment).</td>
+              <td>To print accurate shipping labels and send tracking back to Amazon so buyers receive their orders.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">
+          Authentication uses Login with Amazon (LWA) OAuth. Adys never asks for or stores Seller Central passwords;
+          access is granted by the seller through Amazon's authorization flow and can be revoked at any time.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECURITY -->
+    <section id="security">
+      <div class="wrap">
+        <h2>Data protection &amp; security</h2>
+        <p class="section-sub">
+          Personally Identifiable Information (PII) is handled strictly to fulfill orders, in line with Amazon's
+          Data Protection Policy and Acceptable Use Policy.
+        </p>
+        <div class="grid cols-2">
+          <ul class="checks">
+            <li><strong>Least privilege:</strong> we request only the SP-API roles required for fulfillment.</li>
+            <li><strong>Encryption in transit:</strong> all API traffic uses HTTPS/TLS.</li>
+            <li><strong>Encryption at rest:</strong> stored data, including credentials and tokens, is encrypted.</li>
+            <li><strong>Just-in-time PII:</strong> buyer address data is retrieved via Restricted Data Tokens only when an order is being fulfilled.</li>
+          </ul>
+          <ul class="checks">
+            <li><strong>Tenant isolation:</strong> data is segregated per tenant; cross-tenant access is not possible.</li>
+            <li><strong>Access control:</strong> role-based permissions limit who can view order and buyer data.</li>
+            <li><strong>Data minimization &amp; retention:</strong> PII is kept only as long as needed to fulfill and support orders, then purged.</li>
+            <li><strong>No resale of data:</strong> Amazon data is used solely to provide fulfillment services to the seller.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="wrap">
+        <h2>About</h2>
+        <div class="about-grid">
+          <div>
+            <p class="section-sub" style="margin-bottom:14px">
+              Adys is developed and operated by <strong>GOKCE TRADING</strong> to support its Amazon prep-center and
+              fulfillment operations. It is offered as a private, operational solution for prep centers and the
+              sellers they serve, rather than as a public marketplace listing.
+            </p>
+          </div>
+          <div class="card">
+            <dl class="kv">
+              <dt>Operator</dt><dd>GOKCE TRADING</dd>
+              <dt>Product</dt><dd>Adys — Prep-Center WMS</dd>
+              <dt>Category</dt><dd>Warehouse management &amp; order fulfillment</dd>
+              <dt>Platform</dt><dd>Amazon Selling Partner API</dd>
+              <dt>Markets</dt><dd>Amazon EU &amp; North America marketplaces</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="border-bottom:none">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <p class="section-sub">
+          For questions about Adys or its Amazon integration, please get in touch.
+        </p>
+        <div class="card" style="max-width:480px">
+          <dl class="kv">
+            <dt>Organization</dt><dd>GOKCE TRADING</dd>
+            <dt>Contact</dt><dd>Seher Gokce</dd>
+            <dt>Email</dt><dd><a href="mailto:REPLACE_WITH_YOUR_EMAIL@example.com">REPLACE_WITH_YOUR_EMAIL@example.com</a></dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>© <span id="yr"></span> GOKCE TRADING — Adys. All rights reserved.</div>
+      <div>Independent software; not affiliated with or endorsed by Amazon. “Amazon” is a trademark of Amazon.com, Inc.</div>
+    </div>
+  </footer>
+  <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
